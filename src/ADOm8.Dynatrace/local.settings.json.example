@@ -1,0 +1,23 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+
+    // Service Bus connection string for the adom8-listen shared access policy.
+    // Format: Endpoint=sb://<namespace>.servicebus.windows.net/;SharedAccessKeyName=adom8-listen;SharedAccessKey=<key>
+    // In production this value is sourced from Key Vault via a Key Vault reference on the Function App.
+    "ServiceBusConnection": "<your-servicebus-listen-connection-string>",
+
+    // Base URL of the ADOm8 core ingestion API, e.g. https://adom8-core.azurewebsites.net
+    // The function will POST to {ADOM8_INGESTION_URL}/api/workitems
+    "ADOM8_INGESTION_URL": "https://<your-adom8-core-host>",
+
+    // ADOm8 API key / bearer token if the ingestion endpoint requires authentication.
+    // Add to HttpClient default headers in Program.cs when required.
+    "ADOM8_INGESTION_API_KEY": "<your-adom8-api-key>",
+
+    // Application Insights connection string for structured log telemetry.
+    "APPLICATIONINSIGHTS_CONNECTION_STRING": "InstrumentationKey=<key>;IngestionEndpoint=https://eastus-8.in.applicationinsights.azure.com/;LiveEndpoint=https://eastus.livediagnostics.monitor.azure.com/"
+  }
+}
